@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import DiseaseDetection from "./DiseaseDetection";
 import WeatherSoilAdvisory from "./WeatherSoilAdvisory";
+import YieldPrediction from "./YieldPrediction";
 
 function NavBar() {
   const linkStyle = ({ isActive }) => ({
@@ -28,6 +29,9 @@ function NavBar() {
       <NavLink to="/weather-soil" style={linkStyle}>
         Weather & Soil Advisory
       </NavLink>
+      <NavLink to="/yield" style={linkStyle}>
+        Yield Prediction
+      </NavLink>
     </nav>
   );
 }
@@ -39,6 +43,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<DiseaseDetection />} />
         <Route path="/weather-soil" element={<WeatherSoilAdvisory />} />
+        <Route path="/yield" element={<YieldPrediction />} />
       </Routes>
     </BrowserRouter>
   );

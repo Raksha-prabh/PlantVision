@@ -14,6 +14,8 @@ import numpy as np
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from backend.weather_soil import router as weather_soil_router
+from backend.yield_predictor import router as yield_router, load_yield_model
+
 from PIL import Image
 import tensorflow as tf
 
@@ -52,7 +54,7 @@ RECOMMENDATIONS = {
 
 app = FastAPI(title="JasmineVision API", version="1.0.0")
 app.include_router(weather_soil_router)
-
+app.include_router(yield_router)
 # Allow the React dev server to call this API
 app.add_middleware(
     CORSMiddleware,
@@ -74,6 +76,7 @@ def load_model():
         return
     model = tf.keras.models.load_model(MODEL_PATH)
     print(f"Model loaded from {MODEL_PATH}")
+    load_yield_model()
 
 
 @app.get("/")
