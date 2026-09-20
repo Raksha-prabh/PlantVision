@@ -13,6 +13,7 @@ import os
 import numpy as np
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from backend.weather_soil import router as weather_soil_router
 from PIL import Image
 import tensorflow as tf
 
@@ -50,6 +51,7 @@ RECOMMENDATIONS = {
 # -----------------
 
 app = FastAPI(title="JasmineVision API", version="1.0.0")
+app.include_router(weather_soil_router)
 
 # Allow the React dev server to call this API
 app.add_middleware(
