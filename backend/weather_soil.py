@@ -1,14 +1,22 @@
 """
 backend/weather_soil.py
-Weather + soil risk assessment module for JasmineVision.
+Weather + soil risk assessment module for PlantVision.
 
 Uses Open-Meteo (https://open-meteo.com) - free, no API key required.
 This file defines a FastAPI router; it gets included into backend/main.py.
 """
 
+from typing import Optional
+
 import requests
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
+
+from backend.auth import get_optional_user
+from backend.database import get_db
+from backend.farm_memory import get_owned_farm, record_environment_reading
+from backend.models_db import User
 
 router = APIRouter()
 
@@ -26,6 +34,7 @@ class SoilInput(BaseModel):
     location: str = Field(..., description="City/district name, e.g. 'Mangaluru'")
     soil_ph: float = Field(..., ge=0, le=14)
     soil_moisture: float = Field(..., ge=0, le=100, description="Percent")
+    farm_id: Optional[int] = None
 
 
 def geocode_location(location: str):
@@ -100,7 +109,16 @@ def assess_risk(temperature: float, humidity: float, rain_forecast_mm: float,
 
 
 @router.post("/api/advisory/weather-soil")
-def weather_soil_advisory(payload: SoilInput):
+def weather_soil_advisory(
+    payload: SoilInput,
+    current_user: Optional[User] = Depends(get_optional_user),
+    db: Session = Depends(get_db),
+):
+    if payload.farm_id is not None and current_user is None:
+        raise HTTPException(status_code=401, detail="Log in to save a reading to a farm.")
+    if payload.farm_id is not None:
+        get_owned_farm(db, payload.farm_id, current_user.id)
+
     lat, lon, resolved_name = geocode_location(payload.location)
     weather = fetch_weather(lat, lon)
 
@@ -119,7 +137,7 @@ def weather_soil_advisory(payload: SoilInput):
         soil_moisture=payload.soil_moisture,
     )
 
-    return {
+    result = {
         "location": resolved_name,
         "weather": {
             "temperature_c": temperature,
@@ -132,3 +150,23 @@ def weather_soil_advisory(payload: SoilInput):
         },
         "risk_assessment": risk,
     }
+
+    if current_user is not None:
+        try:
+            reading = record_environment_reading(
+                db,
+                user_id=current_user.id,
+                farm_id=payload.farm_id,
+                temperature=temperature,
+                humidity=humidity,
+                rainfall=rain_forecast,
+                soil_ph=payload.soil_ph,
+                soil_moisture=payload.soil_moisture,
+                source="weather_api",
+            )
+            if reading is not None:
+                result["farm_environment_record_id"] = reading.id
+        except Exception:
+            db.rollback()
+
+    return result

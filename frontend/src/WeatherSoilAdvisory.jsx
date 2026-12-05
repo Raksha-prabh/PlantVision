@@ -1,8 +1,12 @@
 import { useState } from "react";
+import { useAuth } from "./auth-context";
+import { getSelectedFarmId } from "./farmApi";
 
 const API_URL = "http://127.0.0.1:8000/api/advisory/weather-soil";
 
 export default function WeatherSoilAdvisory() {
+  const { token } = useAuth();
+  const farmId = getSelectedFarmId();
   const [location, setLocation] = useState("");
   const [soilPh, setSoilPh] = useState("");
   const [soilMoisture, setSoilMoisture] = useState("");
@@ -24,11 +28,15 @@ export default function WeatherSoilAdvisory() {
     try {
       const res = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           location,
           soil_ph: parseFloat(soilPh),
           soil_moisture: parseFloat(soilMoisture),
+          farm_id: farmId || null,
         }),
       });
 
@@ -131,6 +139,9 @@ export default function WeatherSoilAdvisory() {
               <li key={i}>{r}</li>
             ))}
           </ul>
+          {result.farm_environment_record_id && (
+            <p style={styles.note}>Saved to your selected farm's environmental history.</p>
+          )}
         </div>
       )}
     </div>
@@ -185,4 +196,5 @@ const styles = {
   row: { margin: "8px 0", lineHeight: 1.5 },
   divider: { height: 1, background: "#eee", margin: "16px 0" },
   reasonList: { marginTop: 4, paddingLeft: 20, color: "#444" },
+  note: { fontSize: 13, color: "#1E6A2C", fontStyle: "italic", lineHeight: 1.5 },
 };

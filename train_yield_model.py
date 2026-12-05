@@ -3,7 +3,8 @@ train_yield_model.py
 Trains a RandomForestRegressor to predict jasmine flower yield from
 disease status + weather + soil inputs.
 
-Prerequisite: run generate_yield_dataset.py first.
+Prerequisite: run generate_yield_dataset.py first. If data/live_yield_dataset.csv
+exists, its real harvest rows are combined with the synthetic baseline.
 
 Run:
     python train_yield_model.py
@@ -19,16 +20,45 @@ from sklearn.preprocessing import OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 
-DATA_PATH = os.path.join("data", "synthetic_yield_dataset.csv")
+SYNTHETIC_PATH = os.path.join("data", "synthetic_yield_dataset.csv")
+LIVE_PATH = os.path.join("data", "live_yield_dataset.csv")
+COMBINED_PATH = os.path.join("data", "combined_yield_dataset.csv")
 MODEL_PATH = os.path.join("models", "yield_model.pkl")
-
-df = pd.read_csv(DATA_PATH)
 
 FEATURES = [
     "disease", "disease_confidence", "temperature_c",
     "humidity_percent", "rainfall_mm", "soil_ph", "soil_moisture_percent",
 ]
 TARGET = "yield_kg_per_plant_per_week"
+
+
+def load_training_frame():
+    frames = []
+    if os.path.exists(SYNTHETIC_PATH):
+        frames.append(pd.read_csv(SYNTHETIC_PATH))
+    if os.path.exists(LIVE_PATH):
+        live = pd.read_csv(LIVE_PATH)
+        if not live.empty:
+            frames.append(live)
+    if not frames:
+        raise FileNotFoundError(
+            f"Create {SYNTHETIC_PATH} or export {LIVE_PATH} before training."
+        )
+
+    df = pd.concat(frames, ignore_index=True)
+    df["disease"] = df["disease"].astype(str).str.strip().str.lower()
+    df = df[df["disease"].isin(["healthy", "multiple", "rust"])]
+    for column in FEATURES[1:] + [TARGET]:
+        df[column] = pd.to_numeric(df[column], errors="coerce")
+    df = df.dropna(subset=FEATURES + [TARGET])
+
+    os.makedirs("data", exist_ok=True)
+    df.to_csv(COMBINED_PATH, index=False)
+    return df
+
+
+df = load_training_frame()
+print(f"Training rows: {len(df)} (combined synthetic + live harvest records)")
 
 X = df[FEATURES]
 y = df[TARGET]

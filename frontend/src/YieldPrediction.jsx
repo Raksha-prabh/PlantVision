@@ -1,8 +1,13 @@
 import { useState } from "react";
+import { useAuth } from "./auth-context";
+import { getSelectedFarmId } from "./farmApi";
+import FarmFeedback from "./FarmFeedback";
 
 const API_URL = "http://127.0.0.1:8000/api/yield/predict";
 
 export default function YieldPrediction() {
+  const { token } = useAuth();
+  const farmId = getSelectedFarmId();
   const [form, setForm] = useState({
     disease: "healthy",
     disease_confidence: 0.9,
@@ -29,7 +34,10 @@ export default function YieldPrediction() {
     try {
       const res = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           ...form,
           disease_confidence: parseFloat(form.disease_confidence),
@@ -38,6 +46,7 @@ export default function YieldPrediction() {
           rainfall_mm: parseFloat(form.rainfall_mm),
           soil_ph: parseFloat(form.soil_ph),
           soil_moisture_percent: parseFloat(form.soil_moisture_percent),
+          farm_id: farmId || null,
         }),
       });
 
@@ -131,6 +140,17 @@ export default function YieldPrediction() {
           </p>
           <div style={styles.divider} />
           <p style={styles.note}>{result.note}</p>
+          {result.farm_record_id && (
+            <p style={styles.note}>
+              This prediction is stored with its inputs. Add the actual harvest below to turn it
+              into a real training row in the Live Dataset.
+            </p>
+          )}
+          <FarmFeedback
+            predictionId={result.farm_record_id}
+            predictionType="yield"
+            suggestedResult={String(result.predicted_yield_kg_per_plant_per_week)}
+          />
         </div>
       )}
     </div>
