@@ -139,15 +139,16 @@ def validate_leaf(model, arr):
     vector = extract_embedding(model, arr)
     similarities = _REFERENCES @ vector
     nearest = float(np.mean(np.sort(similarities)[-TOP_K:]))
-    # If the disease model is very confident, don't block real-world leaves just
-    # because the reference set lacks similar phone/camera photos.
+    # A softmax classifier is often confidently wrong on out-of-distribution
+    # images (a random photo can score >0.9 for a disease class), so confidence
+    # must NOT be used to bypass the open-set check. Only embedding similarity to
+    # real leaves decides whether the upload is a leaf.
     preds = model.predict(arr, verbose=0)[0]
     top_prob = float(np.max(preds))
-    passes_similarity = nearest >= SIMILARITY_THRESHOLD
-    passes_confidence = top_prob >= 0.90
+    is_leaf = nearest >= SIMILARITY_THRESHOLD
 
     return {
-        "is_leaf": passes_similarity or passes_confidence,
+        "is_leaf": is_leaf,
         "available": True,
         "similarity": round(nearest, 4),
         "confidence": round(top_prob, 4),

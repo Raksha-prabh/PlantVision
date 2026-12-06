@@ -24,6 +24,7 @@ from backend.auth import router as auth_router, get_optional_user
 from backend.chatbot import router as chatbot_router
 from backend.speech import router as speech_router
 from backend.farm_memory import router as farm_memory_router, get_owned_farm, record_prediction
+from backend.live_dataset import router as dataset_router
 from backend.farm_schema import ensure_farm_memory_schema
 from backend.explainability import explain_prediction
 from backend.leaf_validator import validate_leaf, ensure_reference
