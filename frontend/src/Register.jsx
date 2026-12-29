@@ -5,6 +5,15 @@ import { readApiError } from "./apiError";
 
 const API_URL = "http://127.0.0.1:8000/api/auth/register";
 
+function BrandMark() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16Z" />
+      <path d="M4 21c2-6 6-9 12-11" />
+    </svg>
+  );
+}
+
 export default function Register() {
   const [form, setForm] = useState({
     full_name: "", phone_or_email: "", password: "",
@@ -49,52 +58,118 @@ export default function Register() {
   }
 
   return (
-    <div style={styles.page}>
-      <h1 style={styles.title}>Create an Account</h1>
-      <form onSubmit={handleSubmit} style={styles.card}>
-        <label style={styles.label}>Full Name</label>
-        <input required minLength={2} value={form.full_name} onChange={(e) => updateField("full_name", e.target.value)} pattern="[^0-9]*" title="Full name must not contain numbers." style={styles.input} />
+    <div className="auth-page">
+      <div className="auth-shell">
+        <aside className="auth-panel">
+          <div className="auth-brand">
+            <span className="auth-brand-mark"><BrandMark /></span>
+            PlantVision
+          </div>
+          <div className="auth-panel-copy">
+            <h2>Join farmers growing with confidence.</h2>
+            <p>
+              Create your account to save farm history, get personalized
+              insights, and receive guidance in your language.
+            </p>
+            <ul className="auth-highlights">
+              <li><span>✓</span> Free, private farm memory</li>
+              <li><span>✓</span> Disease, weather, soil &amp; yield tools</li>
+              <li><span>✓</span> English, Kannada &amp; Hindi support</li>
+            </ul>
+          </div>
+        </aside>
 
-        <label style={styles.label}>Phone Number or Email</label>
-        <input required minLength={3} value={form.phone_or_email} onChange={(e) => updateField("phone_or_email", e.target.value)} style={styles.input} />
+        <section className="auth-form-wrap">
+          <h1 className="auth-title">Create your account</h1>
+          <p className="auth-subtitle">A few details and you're ready to go.</p>
 
-        <label style={styles.label}>Password (minimum 6 characters)</label>
-        <input required minLength={6} type="password" value={form.password} onChange={(e) => updateField("password", e.target.value)} style={styles.input} />
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="auth-field">
+              <label htmlFor="reg-name">Full name</label>
+              <input
+                id="reg-name"
+                required
+                minLength={2}
+                className="auth-input"
+                value={form.full_name}
+                onChange={(e) => updateField("full_name", e.target.value)}
+                pattern="[^0-9]*"
+                title="Full name must not contain numbers."
+              />
+            </div>
 
-        <label style={styles.label}>Preferred Language</label>
-        <select value={form.preferred_language} onChange={(e) => updateField("preferred_language", e.target.value)} style={styles.input}>
-          <option value="en">English</option>
-          <option value="kn">Kannada</option>
-          <option value="hi">Hindi</option>
-        </select>
+            <div className="auth-field">
+              <label htmlFor="reg-id">Phone number or email</label>
+              <input
+                id="reg-id"
+                required
+                minLength={3}
+                className="auth-input"
+                value={form.phone_or_email}
+                onChange={(e) => updateField("phone_or_email", e.target.value)}
+              />
+            </div>
 
-        <label style={styles.label}>State</label>
-        <input value={form.state} onChange={(e) => updateField("state", e.target.value)} style={styles.input} />
+            <div className="auth-field">
+              <label htmlFor="reg-pass">Password (minimum 6 characters)</label>
+              <input
+                id="reg-pass"
+                required
+                minLength={6}
+                type="password"
+                className="auth-input"
+                value={form.password}
+                onChange={(e) => updateField("password", e.target.value)}
+              />
+            </div>
 
-        <label style={styles.label}>District</label>
-        <input value={form.district} onChange={(e) => updateField("district", e.target.value)} style={styles.input} />
+            <div className="auth-field">
+              <label htmlFor="reg-lang">Preferred language</label>
+              <select
+                id="reg-lang"
+                className="auth-input"
+                value={form.preferred_language}
+                onChange={(e) => updateField("preferred_language", e.target.value)}
+              >
+                <option value="en">English</option>
+                <option value="kn">Kannada</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </div>
 
-        <button type="submit" disabled={loading} style={styles.button}>
-          {loading ? "Creating account..." : "Create Account"}
-        </button>
+            <div className="auth-grid-2">
+              <div className="auth-field">
+                <label htmlFor="reg-state">State</label>
+                <input
+                  id="reg-state"
+                  className="auth-input"
+                  value={form.state}
+                  onChange={(e) => updateField("state", e.target.value)}
+                />
+              </div>
+              <div className="auth-field">
+                <label htmlFor="reg-district">District</label>
+                <input
+                  id="reg-district"
+                  className="auth-input"
+                  value={form.district}
+                  onChange={(e) => updateField("district", e.target.value)}
+                />
+              </div>
+            </div>
 
-        {error && <p style={styles.error}>{error}</p>}
+            <button type="submit" disabled={loading} className="auth-btn">
+              {loading ? "Creating account..." : "Create Account"}
+            </button>
 
-        <p style={styles.linkRow}>
-          Already have an account? <Link to="/login">Log in</Link>
-        </p>
-      </form>
+            {error && <p className="auth-error">{error}</p>}
+          </form>
+
+          <p className="auth-link-row">
+            Already have an account? <Link to="/login">Log in</Link>
+          </p>
+        </section>
+      </div>
     </div>
   );
 }
-
-const styles = {
-  page: { maxWidth: 420, margin: "40px auto", padding: "0 20px", fontFamily: "system-ui, -apple-system, sans-serif", color: "#1a1a1a" },
-  title: { fontSize: 26, marginBottom: 16, textAlign: "center" },
-  card: { border: "1px solid #ddd", borderRadius: 10, padding: 24, background: "#fff", display: "flex", flexDirection: "column" },
-  label: { fontSize: 14, fontWeight: 600, marginBottom: 6, marginTop: 12 },
-  input: { padding: "10px 12px", fontSize: 15, border: "1px solid #ccc", borderRadius: 6 },
-  button: { marginTop: 20, padding: "12px 16px", fontSize: 16, fontWeight: 600, color: "#fff", background: "#2E8B3D", border: "none", borderRadius: 8, cursor: "pointer" },
-  error: { color: "#c0392b", marginTop: 12, marginBottom: 0 },
-  linkRow: { textAlign: "center", marginTop: 16, fontSize: 14, color: "#555" },
-};

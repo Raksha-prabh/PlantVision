@@ -5,6 +5,15 @@ import { readApiError } from "./apiError";
 
 const API_URL = "http://127.0.0.1:8000/api/auth/login";
 
+function BrandMark() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 20A7 7 0 0 1 4 13c0-6 6-9 16-9 0 10-3 16-9 16Z" />
+      <path d="M4 21c2-6 6-9 12-11" />
+    </svg>
+  );
+}
+
 export default function Login() {
   const [phoneOrEmail, setPhoneOrEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -45,54 +54,83 @@ export default function Login() {
   }
 
   return (
-    <div style={styles.page}>
-      <h1 style={styles.title}>Log In</h1>
-      <form onSubmit={handleSubmit} style={styles.card}>
-        <label style={styles.label}>Phone Number or Email</label>
-        <input
-          required type="text" value={phoneOrEmail}
-          onChange={(e) => setPhoneOrEmail(e.target.value)}
-          style={styles.input}
-        />
+    <div className="auth-page">
+      <div className="auth-shell">
+        <aside className="auth-panel">
+          <div className="auth-brand">
+            <span className="auth-brand-mark"><BrandMark /></span>
+            PlantVision
+          </div>
+          <div className="auth-panel-copy">
+            <h2>Healthy crops start with better insight.</h2>
+            <p>
+              Detect leaf disease with AI, follow live weather and soil risk,
+              and predict yield — all in one place.
+            </p>
+            <ul className="auth-highlights">
+              <li><span>✓</span> AI disease detection with visual evidence</li>
+              <li><span>✓</span> Live weather &amp; soil advisory</li>
+              <li><span>✓</span> Personal farm insights &amp; yield forecast</li>
+            </ul>
+          </div>
+        </aside>
 
-        <label style={styles.label}>Password (minimum 6 characters for new farmers)</label>
-        <input
-          required type="password" value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={styles.input}
-        />
+        <section className="auth-form-wrap">
+          <h1 className="auth-title">Welcome back</h1>
+          <p className="auth-subtitle">Log in, or enter your details to create an account automatically.</p>
 
-        <label style={styles.label}>Full Name (new farmers only)</label>
-        <input
-          type="text" value={fullName}
-          onChange={(e) => setFullName(e.target.value.replace(/[0-9]/g, ""))}
-          placeholder="Optional - we'll create your account automatically"
-          pattern="[^0-9]*"
-          title="Full name must not contain numbers."
-          style={styles.input}
-        />
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="auth-field">
+              <label htmlFor="login-id">Phone number or email</label>
+              <input
+                id="login-id"
+                required
+                type="text"
+                className="auth-input"
+                value={phoneOrEmail}
+                onChange={(e) => setPhoneOrEmail(e.target.value)}
+              />
+            </div>
 
-        <button type="submit" disabled={loading} style={styles.button}>
-          {loading ? "Please wait..." : "Log In / Sign Up"}
-        </button>
+            <div className="auth-field">
+              <label htmlFor="login-pass">Password</label>
+              <input
+                id="login-pass"
+                required
+                type="password"
+                className="auth-input"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Minimum 6 characters for new farmers"
+              />
+            </div>
 
-        {error && <p style={styles.error}>{error}</p>}
+            <div className="auth-field">
+              <label htmlFor="login-name">Full name (new farmers only)</label>
+              <input
+                id="login-name"
+                type="text"
+                className="auth-input"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value.replace(/[0-9]/g, ""))}
+                placeholder="Optional — we'll create your account"
+                pattern="[^0-9]*"
+                title="Full name must not contain numbers."
+              />
+            </div>
 
-        <p style={styles.linkRow}>
-          Want to fill in more details? <Link to="/register">Create an account</Link>
-        </p>
-      </form>
+            <button type="submit" disabled={loading} className="auth-btn">
+              {loading ? "Please wait..." : "Log In / Sign Up"}
+            </button>
+
+            {error && <p className="auth-error">{error}</p>}
+          </form>
+
+          <p className="auth-link-row">
+            Want to fill in more details? <Link to="/register">Create an account</Link>
+          </p>
+        </section>
+      </div>
     </div>
   );
 }
-
-const styles = {
-  page: { maxWidth: 420, margin: "60px auto", padding: "0 20px", fontFamily: "system-ui, -apple-system, sans-serif", color: "#1a1a1a" },
-  title: { fontSize: 26, marginBottom: 16, textAlign: "center" },
-  card: { border: "1px solid #ddd", borderRadius: 10, padding: 24, background: "#fff", display: "flex", flexDirection: "column" },
-  label: { fontSize: 14, fontWeight: 600, marginBottom: 6, marginTop: 12 },
-  input: { padding: "10px 12px", fontSize: 15, border: "1px solid #ccc", borderRadius: 6 },
-  button: { marginTop: 20, padding: "12px 16px", fontSize: 16, fontWeight: 600, color: "#fff", background: "#2E8B3D", border: "none", borderRadius: 8, cursor: "pointer" },
-  error: { color: "#c0392b", marginTop: 12, marginBottom: 0 },
-  linkRow: { textAlign: "center", marginTop: 16, fontSize: 14, color: "#555" },
-};

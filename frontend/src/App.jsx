@@ -116,12 +116,12 @@ function Sidebar({ onNavigate }) {
     borderRadius: 10,
     fontSize: 14.5,
     textDecoration: "none",
-    color: isActive ? "#1E7A2E" : "#4b5563",
+    color: isActive ? "#ffffff" : "rgba(255,255,255,0.72)",
     fontWeight: isActive ? 700 : 500,
     background: isActive
-      ? "linear-gradient(90deg, rgba(46,139,61,0.16), rgba(46,139,61,0.05))"
+      ? "linear-gradient(90deg, rgba(255,255,255,0.20), rgba(255,255,255,0.04))"
       : "transparent",
-    boxShadow: isActive ? "inset 3px 0 0 #2E8B3D" : "none",
+    boxShadow: isActive ? "inset 3px 0 0 #4ade80" : "none",
     transition: "background 0.15s ease, color 0.15s ease",
   });
 
@@ -143,7 +143,7 @@ function Sidebar({ onNavigate }) {
       <div style={styles.brand}>
         <span style={styles.brandMark}><BrandMark /></span>
         <span>
-          Plant<span style={{ color: "#111827" }}>Vision</span>
+          Plant<span style={{ color: "#ffffff" }}>Vision</span>
         </span>
       </div>
 
@@ -167,7 +167,7 @@ function Sidebar({ onNavigate }) {
             </div>
           </div>
         ) : (
-          <NavLink to="/login" style={{ color: "#2E8B3D", textDecoration: "none", fontWeight: 600 }}>
+          <NavLink to="/login" style={{ color: "#86efac", textDecoration: "none", fontWeight: 600 }}>
             Log In
           </NavLink>
         )}
@@ -263,17 +263,17 @@ const styles = {
     flex: 1,
     minHeight: 0,
     textAlign: "left",
-    fontFamily: "system-ui, -apple-system, sans-serif",
+    fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
   },
   sidebar: {
-    width: 244,
+    width: 252,
     flexShrink: 0,
     display: "flex",
     flexDirection: "column",
-    background: "#ffffff",
-    borderRight: "1px solid #e8ebe8",
-    padding: "20px 0 16px",
-    boxShadow: "1px 0 0 rgba(0,0,0,0.02)",
+    background: "linear-gradient(180deg, #0f3d24 0%, #0b2e1b 100%)",
+    borderRight: "1px solid rgba(255,255,255,0.06)",
+    padding: "22px 0 16px",
+    boxShadow: "4px 0 24px rgba(8,30,18,0.18)",
   },
   brand: {
     display: "flex",
@@ -283,7 +283,7 @@ const styles = {
     fontSize: 21,
     fontWeight: 800,
     letterSpacing: -0.4,
-    color: "#2E8B3D",
+    color: "#86efac",
   },
   brandMark: {
     display: "inline-flex",
@@ -292,9 +292,9 @@ const styles = {
     width: 36,
     height: 36,
     borderRadius: 11,
-    color: "#fff",
-    background: "linear-gradient(135deg, #2E8B3D, #4CAF50)",
-    boxShadow: "0 6px 14px rgba(46,139,61,0.35)",
+    color: "#0b2e1b",
+    background: "linear-gradient(135deg, #86efac, #22c55e)",
+    boxShadow: "0 8px 18px rgba(34,197,94,0.4)",
   },
   navLabel: {
     padding: "0 24px 8px",
@@ -302,16 +302,16 @@ const styles = {
     fontWeight: 700,
     letterSpacing: 1.2,
     textTransform: "uppercase",
-    color: "#9aa39a",
+    color: "rgba(255,255,255,0.4)",
   },
   nav: { display: "flex", flexDirection: "column", flex: 1 },
   sidebarFooter: {
     marginTop: "auto",
     margin: "0 12px",
     padding: "14px 10px 0",
-    borderTop: "1px solid #eef1ee",
+    borderTop: "1px solid rgba(255,255,255,0.1)",
     fontSize: 14,
-    color: "#555",
+    color: "rgba(255,255,255,0.7)",
   },
   userRow: { display: "flex", alignItems: "center", gap: 10 },
   avatar: {
@@ -322,15 +322,15 @@ const styles = {
     height: 38,
     flexShrink: 0,
     borderRadius: "50%",
-    background: "linear-gradient(135deg, #2E8B3D, #4CAF50)",
-    color: "#fff",
+    background: "linear-gradient(135deg, #22c55e, #4ade80)",
+    color: "#0b2e1b",
     fontSize: 14,
-    fontWeight: 700,
+    fontWeight: 800,
   },
   userMeta: { display: "flex", flexDirection: "column", minWidth: 0 },
   userName: {
     fontWeight: 600,
-    color: "#1f2937",
+    color: "#f1f5f3",
     whiteSpace: "nowrap",
     overflow: "hidden",
     textOverflow: "ellipsis",
@@ -339,7 +339,7 @@ const styles = {
     border: "none",
     background: "none",
     padding: "2px 0 0",
-    color: "#c0392b",
+    color: "#fca5a5",
     cursor: "pointer",
     fontSize: 13,
     textAlign: "left",
@@ -380,8 +380,8 @@ const styles = {
     left: 0,
     width: "min(280px, 82vw)",
     zIndex: 50,
-    background: "#fff",
-    boxShadow: "4px 0 24px rgba(0,0,0,0.15)",
+    background: "linear-gradient(180deg, #0f3d24 0%, #0b2e1b 100%)",
+    boxShadow: "4px 0 24px rgba(0,0,0,0.35)",
     transition: "transform 0.24s ease",
   },
   drawerClose: {
@@ -396,8 +396,8 @@ const styles = {
     height: 36,
     border: "none",
     borderRadius: 9,
-    background: "#f3f5f3",
-    color: "#4b5563",
+    background: "rgba(255,255,255,0.12)",
+    color: "#e5efe9",
     cursor: "pointer",
   },
 };

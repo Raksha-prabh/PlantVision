@@ -102,7 +102,13 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     except (JWTError, ValueError, TypeError):
         raise credentials_exception
 
-    user = db.query(User).filter(User.id == int(user_id)).first()
+    try:
+        user = db.query(User).filter(User.id == int(user_id)).first()
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Database unavailable. Check the backend database configuration.",
+        )
     if user is None:
         raise credentials_exception
     return user
@@ -123,7 +129,7 @@ def get_optional_user(token: str = Depends(oauth2_scheme), db: Session = Depends
         if user_id is None:
             return None
         return db.query(User).filter(User.id == int(user_id)).first()
-    except (JWTError, ValueError):
+    except (JWTError, ValueError, TypeError, SQLAlchemyError):
         return None
 
 
@@ -160,7 +166,7 @@ def _create_user(db: Session, full_name: str, phone_or_email: str, password: str
         db.rollback()
         raise HTTPException(
             status_code=503,
-            detail="Database unavailable. Start MySQL/XAMPP and restart the backend.",
+            detail="Database unavailable. Check the backend database configuration.",
         )
     return user
 
@@ -187,7 +193,7 @@ def register(payload: RegisterInput, db: Session = Depends(get_db)):
         db.rollback()
         raise HTTPException(
             status_code=503,
-            detail="Database unavailable. Start MySQL/XAMPP and restart the backend.",
+            detail="Database unavailable. Check the backend database configuration.",
         )
 
 
@@ -220,7 +226,7 @@ def login(payload: LoginInput, db: Session = Depends(get_db)):
         db.rollback()
         raise HTTPException(
             status_code=503,
-            detail="Database unavailable. Start MySQL/XAMPP and restart the backend.",
+            detail="Database unavailable. Check the backend database configuration.",
         )
 
 

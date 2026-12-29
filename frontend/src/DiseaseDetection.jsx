@@ -336,7 +336,7 @@ const styles = {
     maxWidth: 640,
     margin: "0 auto",
     padding: "32px 20px",
-    fontFamily: "system-ui, -apple-system, sans-serif",
+    fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
     color: "#1a1a1a",
     textAlign: "left",
   },

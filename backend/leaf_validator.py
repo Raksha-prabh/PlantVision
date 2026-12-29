@@ -23,7 +23,7 @@ from PIL import Image
 IMG_SIZE = (224, 224)
 
 REFERENCE_PATH = os.path.join("models", "leaf_reference_embeddings.npy")
-SIMILARITY_THRESHOLD = 0.55
+SIMILARITY_THRESHOLD = 0.50
 TOP_K = 5
 TRAIN_GLOB = os.path.join("data", "split", "train", "**", "*.*")
 REAL_GLOB = os.path.join("data", "realdata", "**", "*.*")
@@ -34,6 +34,7 @@ _LOCK = threading.Lock()
 _STATE = threading.local()
 _REFERENCES = None
 _EMBEDDING_LAYER = None
+_EMBEDDING_MODEL = None
 
 
 def _find_embedding_layer(model):
@@ -45,9 +46,10 @@ def _find_embedding_layer(model):
 
 def extract_embedding(model, arr):
     """Return the L2-normalised 1280-d bottleneck embedding for one image batch."""
-    global _EMBEDDING_LAYER
-    if _EMBEDDING_LAYER is None:
+    global _EMBEDDING_LAYER, _EMBEDDING_MODEL
+    if _EMBEDDING_LAYER is None or _EMBEDDING_MODEL is not model:
         _EMBEDDING_LAYER = _find_embedding_layer(model)
+        _EMBEDDING_MODEL = model
 
     layer = _EMBEDDING_LAYER
     original_call = layer.call

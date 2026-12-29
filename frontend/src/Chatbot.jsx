@@ -42,6 +42,8 @@ const UI = {
     lowConfidence:
       "I am not fully sure about this answer. Please confirm with a local " +
       "agriculture officer or by uploading a leaf photo on the Disease Detection page.",
+    moreInfo: "For more queries, visit",
+    moreInfoName: "TNAU Agritech – Jasmine Cultivation",
   },
   kn: {
     title: "ಚಾಟ್‌ಬಾಟ್ ಸಹಾಯಕ",
@@ -81,6 +83,8 @@ const UI = {
     lowConfidence:
       "ಈ ಉತ್ತರದ ಬಗ್ಗೆ ನನಗೆ ಪೂರ್ಣ ಖಚಿತತೆ ಇಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು " +
       "ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ರೋಗ ಪತ್ತೆ ಪುಟದಲ್ಲಿ ಎಲೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ದೃಢಪಡಿಸಿ.",
+    moreInfo: "ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ, ಭೇಟಿ ನೀಡಿ",
+    moreInfoName: "TNAU ಅಗ್ರಿಟೆಕ್ – ಮಲ್ಲಿಗೆ ಬೆಳೆ ಮಾಹಿತಿ",
   },
   hi: {
     title: "चैटबॉट सहायक",
@@ -94,7 +98,7 @@ const UI = {
       "नमस्ते! मैं जैस्मिन के रोग, खाद, सिंचाई, तुड़ाई, कीट, छँटाई और उपज के " +
       "बारे में मदद कर सकता हूं। नीचे दिया गया प्रश्न चुनें, प्रश्न लिखें, " +
       "या माइक्रोफ़ोन से बोलकर पूछें।",
-    fallback: "क्षमा करें, कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।",
+    fallback: "क्षमा करें, कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें.",
     notLoggedIn: "चैटबॉट का उपयोग करने के लिए लॉगिन करना होगा।",
     replyTo: "पेज पर जाएँ",
     you: "आप",
@@ -120,6 +124,8 @@ const UI = {
     lowConfidence:
       "मुझे इस उत्तर पर पूरा भरोसा नहीं है। कृपया किसी स्थानीय कृषि अधिकारी से " +
       "पुष्टि करें या रोग पहचान पेज पर पत्ती की फोटो अपलोड करके जांचें।",
+    moreInfo: "अधिक जानकारी के लिए, देखें",
+    moreInfoName: "TNAU एग्रीटेक – चमेली खेती मार्गदर्शन",
   },
 };
 
@@ -133,6 +139,8 @@ const PAGE_LABELS = {
   "/weather-soil": { en: "Weather & Soil", kn: "ಹವಾಮಾನ ಮತ್ತು ಮಣ್ಣು", hi: "मौसम और मिट्टी" },
   "/yield": { en: "Yield Prediction", kn: "ಇಳುವರಿ ನಿರ್ಣಯ", hi: "उपज अनुमान" },
 };
+
+const MORE_INFO_URL = "https://agritech.tnau.ac.in/horticulture/horti_flower%20crops_malligai.html";
 
 const SpeechRecognitionCtor =
   typeof window !== "undefined"
@@ -584,6 +592,13 @@ export default function Chatbot() {
         <div ref={bottomRef} />
       </div>
 
+      <div style={styles.moreInfoBar}>
+        <span>{t.moreInfo} </span>
+        <a href={MORE_INFO_URL} style={styles.moreInfoLink}>
+          {t.moreInfoName}
+        </a>
+      </div>
+
       {recognitionSupported && (
         <div style={styles.voiceStatus} role="status" aria-live="polite">
           {listening ? (
@@ -647,7 +662,7 @@ const styles = {
     maxWidth: 760,
     margin: "0 auto",
     padding: "24px 20px",
-    fontFamily: "system-ui, -apple-system, sans-serif",
+    fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
     color: "#1a1a1a",
     display: "flex",
     flexDirection: "column",
@@ -774,6 +789,18 @@ const styles = {
     display: "inline-block",
   },
   voiceErrorText: { color: "#c0392b" },
+  moreInfoBar: {
+    marginTop: 10,
+    fontSize: 12,
+    color: "#666",
+    textAlign: "center",
+  },
+  moreInfoLink: {
+    color: "#2E8B3D",
+    fontWeight: 600,
+    textDecoration: "underline",
+    textUnderlineOffset: 2,
+  },
   composer: { display: "flex", gap: 10, paddingTop: 12 },
   input: {
     flex: 1,

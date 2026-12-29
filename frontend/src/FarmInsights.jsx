@@ -147,7 +147,7 @@ export default function FarmInsights() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
-  const [farmForm, setFarmForm] = useState({ farm_name: "", location: "", crop_type: "", farm_size: "" });
+  const [farmForm, setFarmForm] = useState({ farm_name: "", location: "", farm_size: "" });
   const [observationForm, setObservationForm] = useState({
     observation_type: "field note",
     observation_value: "",
@@ -241,7 +241,7 @@ export default function FarmInsights() {
       selectFarm(created.id);
       setFarmId(created.id);
       setFarms((current) => [created, ...current]);
-      setFarmForm({ farm_name: "", location: "", crop_type: "", farm_size: "" });
+      setFarmForm({ farm_name: "", location: "", farm_size: "" });
       setNotice(`Farm "${created.farm_name}" is now your selected farm.`);
       await loadDashboard(created.id);
     } catch (err) {
@@ -358,7 +358,6 @@ export default function FarmInsights() {
           <form onSubmit={handleCreateFarm} style={styles.formGrid}>
             <label style={styles.label}>Farm name<input required value={farmForm.farm_name} onChange={(e) => setFarmForm({ ...farmForm, farm_name: e.target.value })} style={styles.input} /></label>
             <label style={styles.label}>Location<input value={farmForm.location} onChange={(e) => setFarmForm({ ...farmForm, location: e.target.value })} style={styles.input} /></label>
-            <label style={styles.label}>Crop type<input value={farmForm.crop_type} onChange={(e) => setFarmForm({ ...farmForm, crop_type: e.target.value })} style={styles.input} /></label>
             <label style={styles.label}>Farm size (acres)<input type="number" min="0" step="0.01" value={farmForm.farm_size} onChange={(e) => setFarmForm({ ...farmForm, farm_size: e.target.value })} style={styles.input} /></label>
             <button disabled={saving} style={styles.primaryBtn}>{saving ? "Saving..." : "Create farm"}</button>
           </form>
@@ -369,7 +368,7 @@ export default function FarmInsights() {
         <>
           <Section title="A. Personal Farm Overview" subtitle="A snapshot built only from records linked to this farm.">
             <div style={styles.statGrid}>
-              <StatCard label="Farm" value={history.farm.farm_name} hint={`${history.farm.crop_type || "Crop not set"} · ${history.farm.location || "Location not set"}`} />
+              <StatCard label="Farm" value={history.farm.farm_name} hint={history.farm.location || "Location not set"} />
               <StatCard label="Recorded observations" value={totalRecords} hint={`${counts.observations || 0} notes · ${counts.environment_readings || 0} readings`} accent="#1E88A8" />
               <StatCard label="Disease detections" value={disease.disease_occurrences || 0} hint={`${disease.total_scans || 0} stored scans`} accent="#E07B00" />
               <StatCard label="Yield predictions" value={counts.predictions || 0} hint={`${counts.harvests || 0} actual harvests recorded`} accent="#7A3DB8" />
