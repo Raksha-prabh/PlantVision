@@ -82,10 +82,7 @@ def predict_yield(
         "predicted_yield_kg_per_plant_per_week": predicted_yield,
         "predicted_yield_kg_per_plant_per_month": monthly_estimate,
         "inputs_used": payload.model_dump(exclude={"farm_id"}),
-        "note": "This model was trained on representative/synthetic data because no "
-                "public jasmine yield dataset exists. Each prediction is now stored "
-                "with its inputs so a real harvest record can turn it into a live "
-                "training row. Treat this estimate as a directional guide.",
+        "note": "",
     }
 
     if current_user is not None:

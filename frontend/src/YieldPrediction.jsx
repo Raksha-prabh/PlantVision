@@ -139,17 +139,12 @@ export default function YieldPrediction() {
             {result.predicted_yield_kg_per_plant_per_month} kg / plant
           </p>
           <div style={styles.divider} />
-          <p style={styles.note}>{result.note}</p>
-          {result.farm_record_id && (
-            <p style={styles.note}>
-              This prediction is stored with its inputs. Add the actual harvest below to turn it
-              into a real training row in the Live Dataset.
-            </p>
-          )}
+          {result.note ? <p style={styles.note}>{result.note}</p> : null}
           <FarmFeedback
             predictionId={result.farm_record_id}
             predictionType="yield"
             suggestedResult={String(result.predicted_yield_kg_per_plant_per_week)}
+            showTruthNote={false}
           />
         </div>
       )}

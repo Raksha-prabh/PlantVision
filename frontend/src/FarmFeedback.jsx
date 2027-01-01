@@ -3,7 +3,7 @@ import { useAuth } from "./auth-context";
 import { readApiError } from "./apiError";
 import { apiRequest, getSelectedFarmId } from "./farmApi";
 
-export default function FarmFeedback({ predictionId, predictionType, suggestedResult }) {
+export default function FarmFeedback({ predictionId, predictionType, suggestedResult, showTruthNote = true }) {
   const { token } = useAuth();
   const farmId = getSelectedFarmId();
   const [feedbackType, setFeedbackType] = useState("agree");
@@ -70,10 +70,12 @@ export default function FarmFeedback({ predictionId, predictionType, suggestedRe
   return (
     <div style={styles.box}>
       <h4 style={styles.title}>Farmer-AI collaboration</h4>
-      <p style={styles.helper}>
-        Your feedback is stored separately from verified ground truth. It is never used to
-        automatically retrain a model.
-      </p>
+      {showTruthNote && (
+        <p style={styles.helper}>
+          Your feedback is stored separately from verified ground truth. It is never used to
+          automatically retrain a model.
+        </p>
+      )}
       <form onSubmit={submitFeedback} style={styles.form}>
         <label style={styles.label}>
           Your response
