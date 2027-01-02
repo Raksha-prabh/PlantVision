@@ -18,7 +18,7 @@ except Exception:
     pass
 
 try:
-    import keras.src.layers.dense as dense
+    import keras.src.layers.core.dense as dense  
     _orig_d = dense.Dense.__init__
     def _new_d(self, *args, **kw):
         kw.pop('quantization_config', None)

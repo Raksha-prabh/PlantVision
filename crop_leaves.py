@@ -13,6 +13,7 @@ Examples:
 
 import argparse
 import csv
+import importlib
 import json
 import os
 
@@ -82,7 +83,7 @@ def find_leaf_boxes(image, min_area_fraction=DEFAULT_MIN_AREA, padding=DEFAULT_P
 
 
 def _load_disease_model(model_path=DEFAULT_MODEL_PATH):
-    from tensorflow.keras.models import load_model
+    from tensorflow.keras.models import load_model 
 
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"Disease model not found: {model_path}")
